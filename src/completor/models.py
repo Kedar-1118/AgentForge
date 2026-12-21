@@ -16,6 +16,8 @@ class Stage(str, Enum):
     CODE = "code"
     TEST_GEN = "test_gen"
     VERIFY = "verify"
+    SECURITY = "security"
+    DOCS = "docs"
     DONE = "done"
 
 
@@ -26,6 +28,13 @@ AGENT_STAGES: list[Stage] = [
     Stage.TEST_GEN,
     Stage.VERIFY,
 ]
+
+EXTENSION_STAGES: list[Stage] = [
+    Stage.SECURITY,
+    Stage.DOCS,
+]
+
+ALL_AGENT_STAGES: list[Stage] = [*AGENT_STAGES, *EXTENSION_STAGES]
 
 
 class GateAction(str, Enum):
