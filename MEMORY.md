@@ -18,7 +18,7 @@ A **Human-in-the-Loop (HIL) Multi-Agent Project Completor** tool that takes a us
 | Stage 2: Technical Design | `.completor/artifacts/02_design.md` | **APPROVED** | 2026-12-22 |
 | Stage 3: Code Implementation | `.completor/artifacts/03_build_log.md` | **DONE (Ready for HIL Gate 3)** | 2026-12-22 |
 | Stage 4: Test Generation | `tests/` (10 unit tests passing) | **PASSING** | 2026-12-22 |
-| Stage 5: Verification & Run | `pytest -v` (10 passed) | **VERIFIED** | 2026-12-22 |
+| Stage 5: Verification & Run | `pytest -v` (Phase 3 complete) | **VERIFIED** | 2026-12-22 |
 
 ## 3. Approved Decisions & Constraints
 - **Language & Backend:** Python 3.11+ (custom lightweight state machine orchestrator first; FastAPI wrapper / LangGraph optional later).
@@ -39,3 +39,4 @@ A **Human-in-the-Loop (HIL) Multi-Agent Project Completor** tool that takes a us
 - **2026-12-22:** Stage 2 technical design approved by user (HIL Gate 2). Started Stage 3 implementation (`T1`–`T8`).
 - **2026-12-22:** Completed Stage 3 implementation (`src/completor/`), added 10 unit tests (`tests/`), and verified all 10 pass (`pytest -v` in 0.25s).
 - **2026-12-22:** Refactored `src/completor/agents/` so each agent lives in its own package (`outline/`, `design/`, `coder/`, `tester/`, `verifier/`) with separate `agent.py`, `prompts.py`, and `__init__.py` for easier maintenance.
+- **2026-12-22:** Completed Phase 3: added `security/` (Agent 6) and `docs/` (Agent 7) extension agents, `DockerSandboxRunner` (`--runner docker`), FastAPI backend + self-contained Web UI (`completor serve`), `README.md`, and Phase 3 unit tests.
