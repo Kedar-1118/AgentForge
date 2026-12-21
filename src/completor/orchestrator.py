@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from completor.agents.base import BaseAgent
-from completor.agents.verifier_agent import VerifierAgent
+from completor.agents.verifier import VerifierAgent
 from completor.models import (
     AGENT_STAGES,
     FailureCategory,

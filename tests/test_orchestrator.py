@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from completor.agents.base import BaseAgent
-from completor.agents.verifier_agent import VerifierAgent
+from completor.agents.verifier import VerifierAgent
 from completor.llm.client import LLMResponse
 from completor.models import (
     FailureCategory,

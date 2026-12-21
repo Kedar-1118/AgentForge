@@ -6,23 +6,13 @@ import json
 from pathlib import Path
 
 from completor.agents.base import BaseAgent
+from completor.agents.verifier.prompts import CLASSIFY_SYSTEM
 from completor.llm.client import LLMClient, complete_structured
-from completor.models import (
-    ProjectState,
-    Stage,
-    TaskPlan,
-    VerificationReport,
-)
+from completor.models import ProjectState, Stage, TaskPlan, VerificationReport
 from completor.runner.base import CommandResult, SandboxRunner
 from completor.store import ArtifactStore
 
 REPORT_ARTIFACT = "05_verification_report.md"
-
-CLASSIFY_SYSTEM = (
-    "You are Agent 5 (Verification & QA Runner). Analyze the executed command outputs "
-    "and classify every failure into one of: 'code_bug', 'test_bug', 'env_issue', or "
-    "'design_flaw'. Provide concise root causes, affected files, and actionable suggested_fix."
-)
 
 
 class VerifierAgent(BaseAgent):

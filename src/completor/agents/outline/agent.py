@@ -4,26 +4,15 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from pydantic import BaseModel, Field
+
 from completor.agents.base import BaseAgent
+from completor.agents.outline.prompts import OUTLINE_SYSTEM, QUESTIONS_SYSTEM
 from completor.llm.client import LLMClient, complete_structured
 from completor.models import ProjectState, Stage
 from completor.store import ArtifactStore
-from pydantic import BaseModel, Field
 
 ARTIFACT_NAME = "01_outline.md"
-
-QUESTIONS_SYSTEM = (
-    "You are Agent 1 (Product Discovery Analyst). Given a user's project idea, "
-    "produce 3 to 5 concise, high-leverage clarifying questions to nail down scope, "
-    "target users, preferred stack/constraints, MVP boundaries, and acceptance criteria."
-)
-
-OUTLINE_SYSTEM = (
-    "You are Agent 1 (Product Discovery Analyst). Produce a clear, structured Markdown "
-    "project outline containing: Vision & Problem Statement, Target Users, MVP Scope, "
-    "Out of Scope, Functional Requirements, Non-Functional Requirements, Constraints, "
-    "Milestones, and measurable Acceptance Criteria (numbered AC-1, AC-2, ...)."
-)
 
 
 class ClarifyingQuestions(BaseModel):

@@ -38,3 +38,4 @@ A **Human-in-the-Loop (HIL) Multi-Agent Project Completor** tool that takes a us
 - **2026-12-22:** Updated Stage 2 design & `MEMORY.md` to support configurable per-agent LLM provider/model selection (including separate API key env vars, optional `base_url` for Ollama/custom endpoints, preflight key validation, and CLI configuration).
 - **2026-12-22:** Stage 2 technical design approved by user (HIL Gate 2). Started Stage 3 implementation (`T1`–`T8`).
 - **2026-12-22:** Completed Stage 3 implementation (`src/completor/`), added 10 unit tests (`tests/`), and verified all 10 pass (`pytest -v` in 0.25s).
+- **2026-12-22:** Refactored `src/completor/agents/` so each agent lives in its own package (`outline/`, `design/`, `coder/`, `tester/`, `verifier/`) with separate `agent.py`, `prompts.py`, and `__init__.py` for easier maintenance.

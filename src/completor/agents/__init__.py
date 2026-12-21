@@ -1,8 +1,8 @@
-from completor.agents.coder_agent import CoderAgent
-from completor.agents.design_agent import DesignAgent
-from completor.agents.outline_agent import OutlineAgent
-from completor.agents.test_agent import TestAgent
-from completor.agents.verifier_agent import VerifierAgent
+from completor.agents.coder import CoderAgent
+from completor.agents.design import DesignAgent
+from completor.agents.outline import OutlineAgent
+from completor.agents.tester import TestAgent
+from completor.agents.verifier import VerifierAgent
 
 __all__ = [
     "OutlineAgent",

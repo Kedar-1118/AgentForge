@@ -3,24 +3,12 @@
 from __future__ import annotations
 
 from completor.agents.base import BaseAgent
+from completor.agents.design.prompts import DESIGN_SYSTEM, TASK_PLAN_SYSTEM
 from completor.llm.client import complete_structured
 from completor.models import ProjectState, Stage, TaskPlan
 
 DESIGN_ARTIFACT = "02_design.md"
 TASK_PLAN_ARTIFACT = "task_plan.json"
-
-DESIGN_SYSTEM = (
-    "You are Agent 2 (System Architect). Based on the approved project outline, produce "
-    "a concrete, build-ready technical design in Markdown covering: Architecture Overview, "
-    "Tech Stack, Folder Structure, Data Models/Schemas, API/CLI Contracts, Error Handling, "
-    "and a Mermaid architecture diagram."
-)
-
-TASK_PLAN_SYSTEM = (
-    "You are Agent 2 (System Architect). Convert the approved outline and technical design "
-    "into an ordered, machine-readable TaskPlan JSON with setup_commands, test_commands, "
-    "and atomic build tasks mapped to target_files and acceptance_criteria."
-)
 
 
 class DesignAgent(BaseAgent):

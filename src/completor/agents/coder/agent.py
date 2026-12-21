@@ -5,16 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from completor.agents.base import BaseAgent, safe_write_repo_file
+from completor.agents.coder.prompts import CODER_SYSTEM
 from completor.llm.client import complete_structured
 from completor.models import CodeBundle, ProjectState, Stage
 
 BUILD_LOG_ARTIFACT = "03_build_log.md"
-
-CODER_SYSTEM = (
-    "You are Agent 3 (Senior Software Engineer). Implement clean, modular, runnable code "
-    "strictly following the approved design and task plan. Return a CodeBundle JSON containing "
-    "every file path (relative to the project root) and its complete file content."
-)
 
 
 class CoderAgent(BaseAgent):
