@@ -12,15 +12,23 @@ from rich.prompt import Confirm, Prompt
 from completor.agents import (
     CoderAgent,
     DesignAgent,
+    DocsAgent,
     OutlineAgent,
+    SecurityAgent,
     TestAgent,
     VerifierAgent,
 )
 from completor.config import DEFAULT_API_KEY_ENV, load_config, save_config, set_agent_llm
 from completor.llm import LiteLLMClient
-from completor.models import AGENT_STAGES, ProjectState, ProviderName, Stage
+from completor.models import (
+    AGENT_STAGES,
+    ALL_AGENT_STAGES,
+    ProjectState,
+    ProviderName,
+    Stage,
+)
 from completor.orchestrator import Orchestrator
-from completor.runner import LocalSubprocessRunner
+from completor.runner import DockerSandboxRunner, LocalSubprocessRunner
 from completor.store import ArtifactStore
 from completor.ui import RichGateHandler, render_status_table
 
@@ -30,11 +38,15 @@ console = Console()
 PROVIDERS = ["gemini", "openai", "anthropic", "ollama", "openrouter", "custom"]
 
 
-def _build_orchestrator(root: Path) -> tuple[Orchestrator, ArtifactStore]:
+def _build_orchestrator(root: Path, runner_kind: str = "local") -> tuple[Orchestrator, ArtifactStore]:
     cfg = load_config(base_dir=root)
     store = ArtifactStore(root)
     llm = LiteLLMClient(cfg)
-    runner = LocalSubprocessRunner(allowed_root=root)
+    runner = (
+        DockerSandboxRunner(allowed_root=root)
+        if runner_kind == "docker"
+        else LocalSubprocessRunner(allowed_root=root)
+    )
 
     agents = {
         Stage.OUTLINE: OutlineAgent(llm, store, ask_fn=lambda q: Prompt.ask(f"[bold cyan]{q}[/bold cyan]")),
@@ -95,8 +107,8 @@ def config(
 
     if agent and provider and model:
         stage = Stage(agent)
-        if stage not in AGENT_STAGES:
-            raise typer.BadParameter(f"Stage must be one of: {[s.value for s in AGENT_STAGES]}")
+        if stage not in ALL_AGENT_STAGES:
+            raise typer.BadParameter(f"Stage must be one of: {[s.value for s in ALL_AGENT_STAGES]}")
         prov: ProviderName = provider  # type: ignore[assignment]
         cfg = set_agent_llm(cfg, stage, prov, model, api_key_env=api_key_env, base_url=base_url)
         path = save_config(cfg, base_dir=root)
@@ -104,18 +116,63 @@ def config(
         return
 
     console.print("[bold]Current per-agent LLM routing:[/bold]")
-    for stage in AGENT_STAGES:
+    for stage in ALL_AGENT_STAGES:
         c = cfg.for_stage(stage)
         key_hint = c.api_key_env or DEFAULT_API_KEY_ENV.get(c.provider) or "none (local)"
         console.print(f"  - [cyan]{stage.value:10}[/cyan] {c.label():32} key_env={key_hint}")
 
 
 @app.command()
-def run(target_dir: Path = typer.Option(Path("."), "--dir", "-d")) -> None:
+def run(
+    target_dir: Path = typer.Option(Path("."), "--dir", "-d"),
+    runner: str = typer.Option("local", "--runner", "-r", help="Verification runner: local or docker"),
+) -> None:
     """Run or resume the multi-agent pipeline with HIL approval gates."""
-    orch, _ = _build_orchestrator(target_dir.resolve())
+    orch, _ = _build_orchestrator(target_dir.resolve(), runner_kind=runner)
     final_state = orch.run_until_done()
     console.print(f"[bold green]Project '{final_state.project_name}' completed![/bold green]")
+
+
+@app.command()
+def extend(
+    agent: str = typer.Argument(..., help="Extension agent to run: security or docs"),
+    target_dir: Path = typer.Option(Path("."), "--dir", "-d"),
+) -> None:
+    """Run an optional extension agent (Agent 6: security, Agent 7: docs)."""
+    root = target_dir.resolve()
+    store = ArtifactStore(root)
+    state = store.load_state()
+    llm = LiteLLMClient(load_config(base_dir=root))
+
+    if agent == Stage.SECURITY.value:
+        out = SecurityAgent(llm, store).run(state)
+    elif agent == Stage.DOCS.value:
+        out = DocsAgent(llm, store).run(state)
+    else:
+        raise typer.BadParameter("Extension agent must be 'security' or 'docs'.")
+
+    console.print(f"[green]Extension '{agent}' completed. Output: {out}[/green]")
+
+
+@app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host", help="Bind address"),
+    port: int = typer.Option(8000, "--port", "-p", help="Port to serve Web UI on"),
+    target_dir: Path = typer.Option(Path("."), "--dir", "-d"),
+) -> None:
+    """Launch the FastAPI Web UI for inspecting artifacts, HIL gates, and LLM routing."""
+    try:
+        import uvicorn
+
+        from completor.web import create_app
+    except ImportError as exc:
+        console.print(
+            "[red]Web UI dependencies missing. Install with: pip install -e \".[web]\"[/red]"
+        )
+        raise typer.Exit(code=1) from exc
+
+    console.print(f"[green]Starting Web UI at http://{host}:{port} for {target_dir.resolve()}[/green]")
+    uvicorn.run(create_app(target_dir.resolve()), host=host, port=port)
 
 
 @app.command()
