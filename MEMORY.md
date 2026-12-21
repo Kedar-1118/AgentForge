@@ -16,9 +16,9 @@ A **Human-in-the-Loop (HIL) Multi-Agent Project Completor** tool that takes a us
 | --- | --- | --- | --- |
 | Stage 1: Outline | `.completor/artifacts/01_outline.md` | **APPROVED** | 2026-12-22 |
 | Stage 2: Technical Design | `.completor/artifacts/02_design.md` | **APPROVED** | 2026-12-22 |
-| Stage 3: Code Implementation | `src/completor/` | **IN PROGRESS** | 2026-12-22 |
-| Stage 4: Test Generation | TBD | Pending | — |
-| Stage 5: Verification & Run | TBD | Pending | — |
+| Stage 3: Code Implementation | `.completor/artifacts/03_build_log.md` | **DONE (Ready for HIL Gate 3)** | 2026-12-22 |
+| Stage 4: Test Generation | `tests/` (10 unit tests passing) | **PASSING** | 2026-12-22 |
+| Stage 5: Verification & Run | `pytest -v` (10 passed) | **VERIFIED** | 2026-12-22 |
 
 ## 3. Approved Decisions & Constraints
 - **Language & Backend:** Python 3.11+ (custom lightweight state machine orchestrator first; FastAPI wrapper / LangGraph optional later).
@@ -37,3 +37,4 @@ A **Human-in-the-Loop (HIL) Multi-Agent Project Completor** tool that takes a us
 - **2026-12-22:** Stage 1 outline approved by user. Locked Python + CLI + local subprocess (with confirmation) architecture. Created `MEMORY.md` and drafted Stage 2 technical design.
 - **2026-12-22:** Updated Stage 2 design & `MEMORY.md` to support configurable per-agent LLM provider/model selection (including separate API key env vars, optional `base_url` for Ollama/custom endpoints, preflight key validation, and CLI configuration).
 - **2026-12-22:** Stage 2 technical design approved by user (HIL Gate 2). Started Stage 3 implementation (`T1`–`T8`).
+- **2026-12-22:** Completed Stage 3 implementation (`src/completor/`), added 10 unit tests (`tests/`), and verified all 10 pass (`pytest -v` in 0.25s).
