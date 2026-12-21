@@ -1,0 +1,25 @@
+{
+  "project_name": "todo-cli",
+  "idea": "Build a CLI todo app",
+  "target_dir": "K:\\Projects\\new project",
+  "current_stage": "outline",
+  "stage_status": {
+    "outline": "in_progress",
+    "design": "pending",
+    "code": "pending",
+    "test_gen": "pending",
+    "verify": "pending"
+  },
+  "retry_counts": {
+    "verify_to_code": 0,
+    "verify_to_test": 0
+  },
+  "max_retries": 3,
+  "total_tokens": 0,
+  "total_cost_usd": 0.0,
+  "cost_budget_usd": 5.0,
+  "usage_by_stage": {},
+  "active_artifacts": {},
+  "qa_history": [],
+  "updated_at": "2026-12-21T20:55:50.500791Z"
+}
